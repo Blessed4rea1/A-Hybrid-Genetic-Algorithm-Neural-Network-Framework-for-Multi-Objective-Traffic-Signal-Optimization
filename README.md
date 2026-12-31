@@ -2,15 +2,15 @@
 
 ## 🚦 Project Overview
 
-This repository contains a hybrid optimization framework combining **Genetic Algorithms (GA)** and **Neural Networks (NN)** for real-time traffic signal optimization at signalized intersections. The framework minimizes traffic delays, fuel consumption, and CO₂ emissions simultaneously.
+This repository contains a hybrid optimization framework combining **Genetic Algorithms (GA)** and **Neural Networks (NN)** for traffic signal timing at a signalized intersection. It is a learning prototype on synthetic data: it shows how a prediction can feed a GA, and is not a traffic model for real use. See [Limitations](#️-limitations).
 
 ### Key Features
 
 - **Neural Network Component**: Predicts traffic flow patterns using vehicle count, speed, and queue length
 - **Genetic Algorithm Component**: Optimizes signal timing configurations (4 phases) to minimize multi-objective fitness
-- **Hybrid Integration**: NN predictions feed directly into GA fitness function for dynamic optimization
-- **Realistic Dataset**: Synthetic but validated traffic data with environmental metrics
-- **Multi-Objective Optimization**: Balances delay, fuel consumption, and emissions
+- **Hybrid Integration**: The mean NN prediction feeds into the GA fitness function
+- **Synthetic Dataset**: Randomly generated traffic data with environmental metrics, not validated against real measurements
+- **Combined Score**: Adds delay, fuel and emissions into one number to minimize
 
 ## 📊 Framework Architecture
 
@@ -116,7 +116,7 @@ results = optimizer.run_full_pipeline(nn_epochs=20, ga_generations=50)
 git clone https://github.com/Blessed4rea1/A-Hybrid-Genetic-Algorithm-Neural-Network-Framework-for-Multi-Objective-Traffic-Signal-Optimization.git
 cd A-Hybrid-Genetic-Algorithm-Neural-Network-Framework-for-Multi-Objective-Traffic-Signal-Optimization
 
-# Install dependencies
+# Install dependencies (tested with Python 3.12 and 3.13)
 pip install -r requirements.txt
 ```
 
@@ -129,6 +129,14 @@ python dataset/data_generator.py
 # Run hybrid optimization pipeline
 python src/main.py
 ```
+
+### Test
+
+```bash
+python -m unittest discover -s tests
+```
+
+The tests also check that the example output below is what the program really gives.
 
 ## 📁 Project Structure
 
@@ -186,72 +194,38 @@ where delay = ∑(phase_duration) × predicted_traffic × 0.01
 
 ## 📈 Example Output
 
+From `python src/main.py` with the pinned dependencies. The run is seeded, and gave the same result on Python 3.12 and 3.13:
+
 ```
-============================================================
-HYBRID GA + NN TRAFFIC SIGNAL OPTIMIZATION FRAMEWORK
-============================================================
-
-============================================================
-STEP 1: NEURAL NETWORK TRAINING
-============================================================
-Data loaded! Training samples: 400, Test samples: 100
-Model training completed!
-Mean predicted traffic: 19.87 vehicles
-
-============================================================
-STEP 2: GENETIC ALGORITHM OPTIMIZATION (HYBRID)
-============================================================
-DEAP setup complete! Phases: 4, Time range: 10-60s
-gen     nevals  min     avg     max
-  0      50     234.12  456.78  892.45
-  1      33     198.45  412.56  876.23
-  ...
- 50      33      45.67  78.90   156.23
-
-=== Optimization Complete ===
-Best Signal Timing: [42, 8, 28, 5]
-Best Fitness Score: 45.6734
-
 ============================================================
 OPTIMIZATION SUMMARY
 ============================================================
 
 📊 Neural Network Results:
-   Mean Predicted Traffic: 19.87 vehicles
+   Mean Predicted Traffic: 18.78 vehicles
 
 🎯 Genetic Algorithm Results:
-   Best Signal Timing: [42, 8, 28, 5]
-   Phase Durations (seconds): Green=42, Yellow=8, Red=28, All-Red=5
-   Best Fitness Score: 45.6734
-   Total Cycle Time: 83 seconds
-
-============================================================
+   Best Signal Timing: [10, 10, 10, 10]
+   Phase Durations (seconds): Green=10, Yellow=10, Red=10, All-Red=10
+   Best Fitness Score: 22.4325
+   Total Cycle Time: 40 seconds
 ```
+
+## ⚠️ Limitations
+
+- **The best timing is always the shortest allowed.** Every term of the fitness function grows with the total cycle time, so the GA correctly finds the lower limit of 10 seconds for each phase. A useful model needs a cost for phases that are too short, such as queues that don't clear and time lost at each change.
+- **The prediction doesn't change which timing wins.** It scales the score of every timing equally.
+- **It is one objective, not three.** Fuel and emissions are fixed multiples of delay, so there is nothing to trade off.
+- **The data is random.** Each vehicle count is independent of the one before, so there is no pattern for the network to learn.
 
 ## 🔧 Dependencies
 
-- Python 3.8+
-- TensorFlow 2.10+ (Neural Network)
-- DEAP 1.3+ (Genetic Algorithm)
-- NumPy 1.21+ (Numerical computing)
-- Pandas 1.3+ (Data manipulation)
-- Scikit-learn 0.24+ (Machine learning utilities)
-
-## 📋 Requirements File
-
-```
-tensorflow>=2.10.0
-deap>=1.3.3
-numpy>=1.21.0
-pandas>=1.3.0
-scikit-learn>=0.24.0
-```
+TensorFlow, DEAP, NumPy, Pandas and scikit-learn. The exact tested versions are in [`requirements.txt`](requirements.txt).
 
 ## 📚 References
 
 ### Traffic Signal Optimization
 - Webster, F. V., & Cobbe, B. M. (1966). "Traffic Signals." Road Research Technical Paper No. 56.
-- Zhang, L., et al. (2020). "Deep learning for traffic signal control: A survey." arXiv preprint arXiv:2008.10752.
 
 ### Environmental Metrics
 - EPA (2021). "Emission Factors for Greenhouse Gas Inventories."
@@ -268,7 +242,7 @@ If you use this framework in your research, please cite:
 ```bibtex
 @software{blessed4rea1_2026_traffic_optimization,
   title={Hybrid Genetic Algorithm + Neural Network Framework for Multi-Objective Traffic Signal Optimization},
-  author={Blessed4rea1},
+  author={Mohamoud, Abdiqafar},
   year={2026},
   url={https://github.com/Blessed4rea1/A-Hybrid-Genetic-Algorithm-Neural-Network-Framework-for-Multi-Objective-Traffic-Signal-Optimization}
 }
@@ -280,12 +254,12 @@ Contributions are welcome! Please feel free to submit pull requests or open issu
 
 ## 📄 License
 
-This project is open source and available under the MIT License.
+This project is open source and available under the [MIT License](LICENSE).
 
 ## 👨‍💻 Author
 
-**Blessed4rea1** - GitHub: [@Blessed4rea1](https://github.com/Blessed4rea1)
+**Abdiqafar Mohamoud** - GitHub: [@Blessed4rea1](https://github.com/Blessed4rea1)
 
 ---
 
-**Last Updated**: April 23, 2026
+**Last Updated**: December 31, 2026
