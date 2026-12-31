@@ -130,6 +130,14 @@ python dataset/data_generator.py
 python src/main.py
 ```
 
+### Test
+
+```bash
+python -m unittest discover -s tests
+```
+
+The tests also check that the example output below is what the program really gives.
+
 ## 📁 Project Structure
 
 ```
