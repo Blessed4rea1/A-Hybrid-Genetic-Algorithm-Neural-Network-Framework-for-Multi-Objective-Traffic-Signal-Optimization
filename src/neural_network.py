@@ -45,7 +45,7 @@ class TrafficPredictor:
         X = data[["vehicle_count", "avg_speed", "queue_length"]].values
         
         # Target: next vehicle count (with forward fill for NaN)
-        y = data["vehicle_count"].shift(-1).fillna(method='ffill').values
+        y = data["vehicle_count"].shift(-1).ffill().values
         
         # Train-test split
         X_train, X_test, y_train, y_test = train_test_split(

@@ -6,6 +6,8 @@ Generates realistic urban traffic data for signalized intersections.
 Dataset includes temporal variations, vehicle arrival rates, and environmental metrics.
 """
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -57,4 +59,5 @@ def generate_traffic_dataset(time_steps=500, output_file="traffic_dataset.csv"):
 
 
 if __name__ == "__main__":
-    generate_traffic_dataset()
+    # Save next to this file, so it works from any folder.
+    generate_traffic_dataset(output_file=Path(__file__).resolve().parent / "traffic_dataset.csv")

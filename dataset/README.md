@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains the synthetic traffic dataset and generator code. The dataset is designed to emulate real-world traffic patterns at signalized intersections.
+This directory contains the synthetic traffic dataset and generator code. The values are random and have not been validated against real traffic.
 
 ## Dataset Features
 
@@ -51,9 +51,7 @@ Note: 2.31 is the standard conversion factor (grams CO₂ per milliliter of fuel
 ## Data Quality
 
 - ✅ No missing values (NaN)
-- ✅ Realistic value ranges based on traffic engineering standards
 - ✅ Reproducible (fixed random seed: 42)
-- ✅ Normalized for neural network training
 
 ## Usage
 
@@ -68,7 +66,7 @@ data = pd.read_csv('traffic_dataset.csv')
 X = data[['vehicle_count', 'avg_speed', 'queue_length']]
 
 # Target (next vehicle count)
-y = data['vehicle_count'].shift(-1).fillna(method='ffill')
+y = data['vehicle_count'].shift(-1).ffill()
 ```
 
 ### For Genetic Algorithm
@@ -107,6 +105,5 @@ data = generate_traffic_dataset(time_steps=1000, output_file="custom_dataset.csv
 
 ## References
 
-- Traffic flow theory: Zhang et al. (2020)
 - CO₂ emission factors: EPA (2021)
 - Signal phase timing: Webster & Cobbe (1966)

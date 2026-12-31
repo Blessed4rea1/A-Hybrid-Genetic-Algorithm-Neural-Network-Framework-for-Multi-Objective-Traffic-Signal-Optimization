@@ -15,20 +15,27 @@ import os
 # Add parent directory to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import tensorflow as tf
+
 from hybrid_framework import HybridTrafficOptimizer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def main():
     """Run the complete hybrid optimization framework."""
     
     # Path to dataset
-    dataset_path = "../dataset/traffic_dataset.csv"
+    dataset_path = os.path.join(ROOT, "dataset", "traffic_dataset.csv")
     
     # Check if dataset exists, if not generate it
     if not os.path.exists(dataset_path):
         print("Dataset not found. Please run the dataset generator first.")
         print(f"Expected path: {dataset_path}")
         return
+    
+    # Same result on every run (seeds Python, NumPy and TensorFlow)
+    tf.keras.utils.set_random_seed(42)
     
     # Initialize hybrid optimizer
     optimizer = HybridTrafficOptimizer(dataset_path)
@@ -40,10 +47,11 @@ def main():
     results = optimizer.run_full_pipeline(nn_epochs=20, ga_generations=50)
     
     # Save results to file
-    optimizer.save_results("../results/optimization_results.txt")
+    results_path = os.path.join(ROOT, "results", "optimization_results.txt")
+    os.makedirs(os.path.dirname(results_path), exist_ok=True)
+    optimizer.save_results(results_path)
     
     print("\n✅ Hybrid optimization complete!")
-    print(f"Results saved to ../results/optimization_results.txt")
 
 
 if __name__ == "__main__":
